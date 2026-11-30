@@ -1,5 +1,5 @@
 {
-  "updatedAt": "30/11/2026 08:57:39",
+  "updatedAt": "30/11/2026 09:03:18",
   "tipos": [
     "ACESSO CLIENTE",
     "BACKBONE",
@@ -9,20 +9,20 @@
   ],
   "all": {
     "kpis": {
-      "pendentes": 461,
+      "pendentes": 462,
       "ral_gt8h": 422,
-      "pct_gt8h": 92,
+      "pct_gt8h": 91,
       "ral_gt24h": 399,
-      "pct_gt24h": 87,
+      "pct_gt24h": 86,
       "ral_gt7d": 322,
       "pct_gt7d": 70,
       "ral_gt30d": 256,
-      "pct_gt30d": 56
+      "pct_gt30d": 55
     },
     "aging": [
       {
         "label": "<4h",
-        "count": 30,
+        "count": 31,
         "pct": 7
       },
       {
@@ -53,13 +53,13 @@
       {
         "label": ">30d",
         "count": 256,
-        "pct": 56
+        "pct": 55
       }
     ],
     "areas": [
       {
         "area": "DEMAIS AREAS",
-        "count": 395,
+        "count": 396,
         "pct": 86
       },
       {
@@ -114,7 +114,7 @@
         {
           "rank": 7,
           "sigla": "NE",
-          "total": 8,
+          "total": 9,
           "pct": 2
         }
       ],
@@ -152,19 +152,19 @@
           "rank": 4
         },
         {
-          "sigla": "NE",
-          "pct": 88,
-          "volume": 7,
-          "total": 8,
-          "fraction": "7/8",
-          "rank": 5
-        },
-        {
           "sigla": "CO",
           "pct": 87,
           "volume": 41,
           "total": 47,
           "fraction": "41/47",
+          "rank": 5
+        },
+        {
+          "sigla": "NE",
+          "pct": 78,
+          "volume": 7,
+          "total": 9,
+          "fraction": "7/9",
           "rank": 6
         },
         {
@@ -202,19 +202,19 @@
           "rank": 3
         },
         {
-          "sigla": "NE",
-          "pct": 88,
-          "volume": 7,
-          "total": 8,
-          "fraction": "7/8",
-          "rank": 4
-        },
-        {
           "sigla": "MG",
           "pct": 84,
           "volume": 58,
           "total": 69,
           "fraction": "58/69",
+          "rank": 4
+        },
+        {
+          "sigla": "NE",
+          "pct": 78,
+          "volume": 7,
+          "total": 9,
+          "fraction": "7/9",
           "rank": 5
         },
         {
@@ -582,21 +582,21 @@
     },
     "COLETOR": {
       "kpis": {
-        "pendentes": 41,
+        "pendentes": 42,
         "ral_gt8h": 25,
-        "pct_gt8h": 61,
+        "pct_gt8h": 60,
         "ral_gt24h": 15,
-        "pct_gt24h": 37,
+        "pct_gt24h": 36,
         "ral_gt7d": 6,
-        "pct_gt7d": 15,
+        "pct_gt7d": 14,
         "ral_gt30d": 0,
         "pct_gt30d": 0
       },
       "aging": [
         {
           "label": "<4h",
-          "count": 11,
-          "pct": 27
+          "count": 12,
+          "pct": 29
         },
         {
           "label": "4h-8h",
@@ -621,7 +621,7 @@
         {
           "label": "7d-30d",
           "count": 6,
-          "pct": 15
+          "pct": 14
         },
         {
           "label": ">30d",
@@ -632,7 +632,7 @@
       "areas": [
         {
           "area": "DEMAIS AREAS",
-          "count": 41,
+          "count": 42,
           "pct": 100
         }
       ],
@@ -642,7 +642,7 @@
             "rank": 1,
             "sigla": "NO",
             "total": 19,
-            "pct": 46
+            "pct": 45
           },
           {
             "rank": 2,
@@ -654,13 +654,19 @@
             "rank": 3,
             "sigla": "CO",
             "total": 6,
-            "pct": 15
+            "pct": 14
           },
           {
             "rank": 4,
             "sigla": "MG",
             "total": 4,
             "pct": 10
+          },
+          {
+            "rank": 5,
+            "sigla": "NE",
+            "total": 1,
+            "pct": 2
           }
         ],
         "byPct8h": [
@@ -695,6 +701,14 @@
             "total": 4,
             "fraction": "0/4",
             "rank": 4
+          },
+          {
+            "sigla": "NE",
+            "pct": 0,
+            "volume": 0,
+            "total": 1,
+            "fraction": "0/1",
+            "rank": 5
           }
         ],
         "byPct24h": [
@@ -729,6 +743,14 @@
             "total": 4,
             "fraction": "0/4",
             "rank": 4
+          },
+          {
+            "sigla": "NE",
+            "pct": 0,
+            "volume": 0,
+            "total": 1,
+            "fraction": "0/1",
+            "rank": 5
           }
         ]
       }
