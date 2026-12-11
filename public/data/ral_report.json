@@ -1,5 +1,5 @@
 {
-  "updatedAt": "11/12/2026 20:08:42",
+  "updatedAt": "11/12/2026 20:14:53",
   "tipos": [
     "ACESSO CLIENTE",
     "BACKBONE",
@@ -9,13 +9,13 @@
   ],
   "all": {
     "kpis": {
-      "pendentes": 379,
-      "ral_gt8h": 323,
-      "pct_gt8h": 85,
+      "pendentes": 380,
+      "ral_gt8h": 326,
+      "pct_gt8h": 86,
       "ral_gt24h": 301,
       "pct_gt24h": 79,
       "ral_gt7d": 256,
-      "pct_gt7d": 68,
+      "pct_gt7d": 67,
       "ral_gt30d": 172,
       "pct_gt30d": 45
     },
@@ -27,13 +27,13 @@
       },
       {
         "label": "4h-8h",
-        "count": 24,
+        "count": 22,
         "pct": 6
       },
       {
         "label": "8h-24h",
-        "count": 22,
-        "pct": 6
+        "count": 25,
+        "pct": 7
       },
       {
         "label": "24h-72h",
@@ -59,7 +59,7 @@
     "areas": [
       {
         "area": "DEMAIS AREAS",
-        "count": 309,
+        "count": 310,
         "pct": 82
       },
       {
@@ -84,14 +84,14 @@
         {
           "rank": 2,
           "sigla": "RJ_ES",
-          "total": 104,
-          "pct": 27
+          "total": 106,
+          "pct": 28
         },
         {
           "rank": 3,
           "sigla": "CO",
           "total": 55,
-          "pct": 15
+          "pct": 14
         },
         {
           "rank": 4,
@@ -102,7 +102,7 @@
         {
           "rank": 5,
           "sigla": "NE",
-          "total": 20,
+          "total": 19,
           "pct": 5
         },
         {
@@ -129,19 +129,11 @@
         },
         {
           "sigla": "MG",
-          "pct": 90,
-          "volume": 43,
+          "pct": 92,
+          "volume": 44,
           "total": 48,
-          "fraction": "43/48",
+          "fraction": "44/48",
           "rank": 2
-        },
-        {
-          "sigla": "RJ_ES",
-          "pct": 88,
-          "volume": 91,
-          "total": 104,
-          "fraction": "91/104",
-          "rank": 3
         },
         {
           "sigla": "BA_SE",
@@ -149,30 +141,38 @@
           "volume": 14,
           "total": 16,
           "fraction": "14/16",
-          "rank": 4
+          "rank": 3
         },
         {
           "sigla": "NO",
-          "pct": 85,
-          "volume": 100,
+          "pct": 86,
+          "volume": 101,
           "total": 117,
-          "fraction": "100/117",
+          "fraction": "101/117",
+          "rank": 4
+        },
+        {
+          "sigla": "RJ_ES",
+          "pct": 86,
+          "volume": 91,
+          "total": 106,
+          "fraction": "91/106",
           "rank": 5
         },
         {
           "sigla": "CO",
-          "pct": 80,
-          "volume": 44,
+          "pct": 82,
+          "volume": 45,
           "total": 55,
-          "fraction": "44/55",
+          "fraction": "45/55",
           "rank": 6
         },
         {
           "sigla": "NE",
-          "pct": 60,
+          "pct": 63,
           "volume": 12,
-          "total": 20,
-          "fraction": "12/20",
+          "total": 19,
+          "fraction": "12/19",
           "rank": 7
         }
       ],
@@ -211,10 +211,10 @@
         },
         {
           "sigla": "RJ_ES",
-          "pct": 80,
+          "pct": 78,
           "volume": 83,
-          "total": 104,
-          "fraction": "83/104",
+          "total": 106,
+          "fraction": "83/106",
           "rank": 5
         },
         {
@@ -227,10 +227,10 @@
         },
         {
           "sigla": "NE",
-          "pct": 60,
+          "pct": 63,
           "volume": 12,
-          "total": 20,
-          "fraction": "12/20",
+          "total": 19,
+          "fraction": "12/19",
           "rank": 7
         }
       ]
@@ -398,8 +398,8 @@
     "BACKBONE": {
       "kpis": {
         "pendentes": 33,
-        "ral_gt8h": 22,
-        "pct_gt8h": 67,
+        "ral_gt8h": 23,
+        "pct_gt8h": 70,
         "ral_gt24h": 17,
         "pct_gt24h": 52,
         "ral_gt7d": 11,
@@ -410,18 +410,18 @@
       "aging": [
         {
           "label": "<4h",
-          "count": 6,
-          "pct": 18
+          "count": 7,
+          "pct": 21
         },
         {
           "label": "4h-8h",
-          "count": 5,
-          "pct": 15
+          "count": 3,
+          "pct": 9
         },
         {
           "label": "8h-24h",
-          "count": 5,
-          "pct": 15
+          "count": 6,
+          "pct": 18
         },
         {
           "label": "24h-72h",
@@ -466,8 +466,8 @@
           {
             "rank": 1,
             "sigla": "RJ_ES",
-            "total": 12,
-            "pct": 36
+            "total": 13,
+            "pct": 39
           },
           {
             "rank": 2,
@@ -490,8 +490,8 @@
           {
             "rank": 5,
             "sigla": "NE",
-            "total": 2,
-            "pct": 6
+            "total": 1,
+            "pct": 3
           }
         ],
         "byPct8h": [
@@ -505,11 +505,19 @@
           },
           {
             "sigla": "RJ_ES",
-            "pct": 75,
+            "pct": 69,
             "volume": 9,
-            "total": 12,
-            "fraction": "9/12",
+            "total": 13,
+            "fraction": "9/13",
             "rank": 2
+          },
+          {
+            "sigla": "NO",
+            "pct": 67,
+            "volume": 6,
+            "total": 9,
+            "fraction": "6/9",
+            "rank": 3
           },
           {
             "sigla": "CO",
@@ -517,22 +525,14 @@
             "volume": 4,
             "total": 6,
             "fraction": "4/6",
-            "rank": 3
-          },
-          {
-            "sigla": "NO",
-            "pct": 56,
-            "volume": 5,
-            "total": 9,
-            "fraction": "5/9",
             "rank": 4
           },
           {
             "sigla": "NE",
             "pct": 0,
             "volume": 0,
-            "total": 2,
-            "fraction": "0/2",
+            "total": 1,
+            "fraction": "0/1",
             "rank": 5
           }
         ],
@@ -555,10 +555,10 @@
           },
           {
             "sigla": "RJ_ES",
-            "pct": 50,
+            "pct": 46,
             "volume": 6,
-            "total": 12,
-            "fraction": "6/12",
+            "total": 13,
+            "fraction": "6/13",
             "rank": 3
           },
           {
@@ -573,8 +573,8 @@
             "sigla": "NE",
             "pct": 0,
             "volume": 0,
-            "total": 2,
-            "fraction": "0/2",
+            "total": 1,
+            "fraction": "0/1",
             "rank": 5
           }
         ]
@@ -583,8 +583,8 @@
     "COLETOR": {
       "kpis": {
         "pendentes": 52,
-        "ral_gt8h": 25,
-        "pct_gt8h": 48,
+        "ral_gt8h": 26,
+        "pct_gt8h": 50,
         "ral_gt24h": 14,
         "pct_gt24h": 27,
         "ral_gt7d": 7,
@@ -595,18 +595,18 @@
       "aging": [
         {
           "label": "<4h",
-          "count": 18,
-          "pct": 35
+          "count": 16,
+          "pct": 31
         },
         {
           "label": "4h-8h",
-          "count": 9,
-          "pct": 17
+          "count": 10,
+          "pct": 19
         },
         {
           "label": "8h-24h",
-          "count": 11,
-          "pct": 21
+          "count": 12,
+          "pct": 23
         },
         {
           "label": "24h-72h",
@@ -647,8 +647,8 @@
           {
             "rank": 2,
             "sigla": "RJ_ES",
-            "total": 12,
-            "pct": 23
+            "total": 13,
+            "pct": 25
           },
           {
             "rank": 3,
@@ -665,8 +665,8 @@
           {
             "rank": 5,
             "sigla": "NE",
-            "total": 4,
-            "pct": 8
+            "total": 3,
+            "pct": 6
           },
           {
             "rank": 6,
@@ -694,10 +694,10 @@
           },
           {
             "sigla": "RJ_ES",
-            "pct": 58,
+            "pct": 54,
             "volume": 7,
-            "total": 12,
-            "fraction": "7/12",
+            "total": 13,
+            "fraction": "7/13",
             "rank": 3
           },
           {
@@ -710,18 +710,18 @@
           },
           {
             "sigla": "MG",
-            "pct": 0,
-            "volume": 0,
+            "pct": 20,
+            "volume": 1,
             "total": 5,
-            "fraction": "0/5",
+            "fraction": "1/5",
             "rank": 5
           },
           {
             "sigla": "NE",
             "pct": 0,
             "volume": 0,
-            "total": 4,
-            "fraction": "0/4",
+            "total": 3,
+            "fraction": "0/3",
             "rank": 6
           }
         ],
@@ -736,10 +736,10 @@
           },
           {
             "sigla": "RJ_ES",
-            "pct": 33,
+            "pct": 31,
             "volume": 4,
-            "total": 12,
-            "fraction": "4/12",
+            "total": 13,
+            "fraction": "4/13",
             "rank": 2
           },
           {
@@ -770,8 +770,8 @@
             "sigla": "NE",
             "pct": 0,
             "volume": 0,
-            "total": 4,
-            "fraction": "0/4",
+            "total": 3,
+            "fraction": "0/3",
             "rank": 6
           }
         ]
@@ -779,11 +779,11 @@
     },
     "ACESSO CLIENTE": {
       "kpis": {
-        "pendentes": 48,
-        "ral_gt8h": 34,
+        "pendentes": 49,
+        "ral_gt8h": 35,
         "pct_gt8h": 71,
         "ral_gt24h": 30,
-        "pct_gt24h": 62,
+        "pct_gt24h": 61,
         "ral_gt7d": 14,
         "pct_gt7d": 29,
         "ral_gt30d": 4,
@@ -792,23 +792,23 @@
       "aging": [
         {
           "label": "<4h",
-          "count": 6,
-          "pct": 12
+          "count": 7,
+          "pct": 14
         },
         {
           "label": "4h-8h",
-          "count": 8,
-          "pct": 17
+          "count": 7,
+          "pct": 14
         },
         {
           "label": "8h-24h",
-          "count": 4,
-          "pct": 8
+          "count": 5,
+          "pct": 10
         },
         {
           "label": "24h-72h",
           "count": 10,
-          "pct": 21
+          "pct": 20
         },
         {
           "label": "72h-7d",
@@ -818,7 +818,7 @@
         {
           "label": "7d-30d",
           "count": 10,
-          "pct": 21
+          "pct": 20
         },
         {
           "label": ">30d",
@@ -829,7 +829,7 @@
       "areas": [
         {
           "area": "DEMAIS AREAS",
-          "count": 48,
+          "count": 49,
           "pct": 100
         }
       ],
@@ -839,19 +839,19 @@
             "rank": 1,
             "sigla": "NO",
             "total": 29,
-            "pct": 60
+            "pct": 59
           },
           {
             "rank": 2,
             "sigla": "RJ_ES",
             "total": 9,
-            "pct": 19
+            "pct": 18
           },
           {
             "rank": 3,
             "sigla": "CO",
             "total": 7,
-            "pct": 15
+            "pct": 14
           },
           {
             "rank": 4,
@@ -862,8 +862,8 @@
           {
             "rank": 5,
             "sigla": "NE",
-            "total": 1,
-            "pct": 2
+            "total": 2,
+            "pct": 4
           }
         ],
         "byPct8h": [
@@ -885,10 +885,10 @@
           },
           {
             "sigla": "CO",
-            "pct": 14,
-            "volume": 1,
+            "pct": 29,
+            "volume": 2,
             "total": 7,
-            "fraction": "1/7",
+            "fraction": "2/7",
             "rank": 3
           },
           {
@@ -903,8 +903,8 @@
             "sigla": "NE",
             "pct": 0,
             "volume": 0,
-            "total": 1,
-            "fraction": "0/1",
+            "total": 2,
+            "fraction": "0/2",
             "rank": 5
           }
         ],
@@ -945,8 +945,8 @@
             "sigla": "NE",
             "pct": 0,
             "volume": 0,
-            "total": 1,
-            "fraction": "0/1",
+            "total": 2,
+            "fraction": "0/2",
             "rank": 5
           }
         ]
