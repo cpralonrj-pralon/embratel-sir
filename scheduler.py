@@ -25,7 +25,6 @@ def run_scraper():
     print(f"\n[{timestamp}] Iniciando coleta de dados (scraper)...")
     try:
         # Usamos sys.executable para garantir que usamos o mesmo Python do scheduler
-        log_cmd = f"{sys.executable} -u scraper.py --no-whatsapp"
         process = subprocess.Popen(
             [sys.executable, "-u", "scraper.py", "--no-whatsapp"],
             stdout=subprocess.PIPE,
@@ -50,70 +49,21 @@ def run_scraper():
             print(f"[{datetime.now().strftime('%d/%m/%Y %H:%M:%S')}] ✗ Erro na atualização (Código {process.returncode}).")
             return False
     except subprocess.TimeoutExpired:
-        print(f"[{datetime.now().strftime('%d/%m/%Y %H:%M:%S')}] ✗ Timeout: scraper demorou mais de 120s")
+        print(f"[{datetime.now().strftime('%d/%m/%Y %H:%M:%S')}] ✗ Timeout: scraper demorou mais de 150s")
         return False
     except Exception as e:
         print(f"[{datetime.now().strftime('%d/%m/%Y %H:%M:%S')}] ✗ Falha crítica: {e}")
         return False
 
-def git_push_data():
-    """Faz commit e push dos dados atualizados para o GitHub"""
+def sync_to_supabase():
+    """Envia os dados atualizados (dashboard.json e ral_report.json) para o Supabase Storage"""
     timestamp = datetime.now().strftime('%d/%m/%Y %H:%M:%S')
+    print(f"[{timestamp}] Sincronizando dados com o Supabase...")
     try:
-        # Arquivos que devem ser sincronizados
-        data_files = [
-            "public/data/dashboard.json",
-            "public/data/ral_report.json",
-            "dados_ral.csv",
-            "dados_rec.csv",
-            "dados_ral_enriched.csv",
-            "dados_rec_enriched.csv"
-        ]
-        
-        # Verifica se há mudanças nos arquivos de dados
-        status = subprocess.run(
-            ["git", "status", "--porcelain"] + data_files,
-            capture_output=True, text=True
-        )
-        
-        if not status.stdout.strip():
-            print(f"[{timestamp}] Sem alterações nos dados. Push ignorado.")
-            return True
-        
-        print(f"[{timestamp}] Alterações detectadas, iniciando sync...")
-        
-        # Stage dos arquivos de dados
-        for f in data_files:
-            if os.path.exists(f):
-                subprocess.run(["git", "add", f], check=True)
-        
-        # Commit com timestamp
-        commit_msg = f"📊 Dados atualizados - {datetime.now().strftime('%d/%m/%Y %H:%M')}"
-        subprocess.run(["git", "commit", "-m", commit_msg], check=True, capture_output=True)
-        
-        # Pull com rebase antes do push para evitar conflitos
-        pull_result = subprocess.run(
-            ["git", "pull", "--rebase", "origin", "main"],
-            capture_output=True, text=True, timeout=30
-        )
-        if pull_result.returncode != 0:
-            print(f"[{timestamp}] ⚠ Pull rebase falhou, tentando push direto...")
-        
-        # Push
-        result = subprocess.run(
-            ["git", "push", "origin", "main"],
-            capture_output=True, text=True, timeout=60
-        )
-        
-        if result.returncode == 0:
-            print(f"[{timestamp}] ✓ Push para GitHub realizado com sucesso.")
-            return True
-        else:
-            print(f"[{timestamp}] ✗ Erro no push: {result.stderr[:300]}")
-            return False
-            
+        from supabase_sync import sync_all_data
+        return sync_all_data()
     except Exception as e:
-        print(f"[{timestamp}] ✗ Falha no git push: {e}")
+        print(f"[{timestamp}] ✗ Falha na sincronização com Supabase: {e}")
         return False
 
 def send_whatsapp():
@@ -159,14 +109,14 @@ if __name__ == "__main__":
     print("  SIR Scheduler")
     print(f"  Atualização de dados: a cada {DATA_UPDATE_INTERVAL // 60} minutos")
     print(f"  Envio de WhatsApp: a cada {WHATSAPP_INTERVAL // 3600} horas")
-    print(f"  Git push: a cada atualização")
+    print("  Sync de dados: Supabase Storage (a cada atualização)")
     print("=" * 50)
     
     while True:
         success = run_scraper()
         
         if success:
-            git_push_data()
+            sync_to_supabase()
             
             if should_send_whatsapp():
                 send_whatsapp()

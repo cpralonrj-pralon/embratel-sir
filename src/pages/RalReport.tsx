@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
+import { getSupabasePublicDataUrl } from "../config/supabase";
 
 // ═══════════════════════════════════════
 // TYPES
@@ -364,27 +365,16 @@ const RalReport: React.FC = () => {
       const timestamp = Date.now();
       const basePath = import.meta.env.BASE_URL || "/";
 
-      const isLocalhost =
-        typeof window !== "undefined" &&
-        (window.location.hostname === "localhost" ||
-          window.location.hostname === "127.0.0.1" ||
-          window.location.port === "5173");
-
+      const supabaseUrl = getSupabasePublicDataUrl("ral_report.json", timestamp);
       const localUrl = `${basePath}data/ral_report.json?t=${timestamp}`;
-      const apiUrl = `https://api.github.com/repos/cpralonrj-pralon/embratel-sir/contents/public/data/ral_report.json?t=${timestamp}`;
-      const rawUrl = `https://raw.githubusercontent.com/cpralonrj-pralon/embratel-sir/main/public/data/ral_report.json?t=${timestamp}`;
 
-      // No localhost / dev local, prioriza SEMPRE o arquivo local gerado
-      const urlsToTry = isLocalhost
-        ? [localUrl, apiUrl, rawUrl]
-        : [apiUrl, rawUrl, localUrl];
+      // Fonte principal: Supabase Storage (sem cache), com fallback para arquivo local
+      const urlsToTry = [supabaseUrl, localUrl];
 
       let response: Response | null = null;
       for (const url of urlsToTry) {
         try {
-          const res = await fetch(url, {
-            headers: url.includes("api.github.com") ? { Accept: "application/vnd.github.v3.raw" } : undefined,
-          });
+          const res = await fetch(url, { cache: "no-store" });
           if (res.ok) {
             response = res;
             break;

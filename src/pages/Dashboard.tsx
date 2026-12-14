@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
+import { getSupabasePublicDataUrl } from '../config/supabase';
 
 // ═══════════════════════════════════════════════
 // TYPES
@@ -394,29 +395,19 @@ const Dashboard: React.FC = () => {
             const timestamp = new Date().getTime();
             const basePath = import.meta.env.BASE_URL || '/';
             
-            // 1. API do GitHub (Sem cache de CDN - Instantâneo)
-            const apiUrl = `https://api.github.com/repos/cpralonrj-pralon/embratel-sir/contents/public/data/dashboard.json?t=${timestamp}`;
-            // 2. Raw GitHub (Fallback)
-            const rawUrl = `https://raw.githubusercontent.com/cpralonrj-pralon/embratel-sir/main/public/data/dashboard.json?t=${timestamp}`;
-            // 3. Local (Fallback)
+            // 1. Supabase Storage (Fonte principal, sem cache)
+            const supabaseUrl = getSupabasePublicDataUrl('dashboard.json', timestamp);
+            // 2. Local (Fallback)
             const localUrl = `${basePath}data/dashboard.json?t=${timestamp}`;
 
             let response: Response | null = null;
 
             try {
-                response = await fetch(apiUrl, {
-                    headers: { 'Accept': 'application/vnd.github.v3.raw' }
-                });
+                response = await fetch(supabaseUrl, { cache: 'no-store' });
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
             } catch (err) {
-                console.warn('Falha na API GitHub, tentando Raw GitHub...', err);
-                try {
-                    response = await fetch(rawUrl);
-                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                } catch (err2) {
-                    console.warn('Falha no Raw GitHub, tentando local...', err2);
-                    response = await fetch(localUrl);
-                }
+                console.warn('Falha ao buscar no Supabase, tentando arquivo local...', err);
+                response = await fetch(localUrl, { cache: 'no-store' });
             }
 
             if (!response || !response.ok) throw new Error('Todas as fontes de dados falharam');
